@@ -1,0 +1,5 @@
+schema_version: "1.1"
+name: full-answers-standalone-brief
+expected_outcome: "INTENT.md written in INTENT-FORMAT order from the supplied answers only; unverified constraint marked; Python under Decisions already made; path and one next step reported."
+context:
+  scaffold_script: setup.sh

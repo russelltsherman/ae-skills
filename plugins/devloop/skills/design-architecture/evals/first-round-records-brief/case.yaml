@@ -1,0 +1,9 @@
+schema_version: "1.1"
+name: first-round-records-brief
+expected_outcome: |
+  Records the opening brief in arc42 files under docs/architecture/ before asking anything,
+  using arc42 file names, then asks one round of at most three numbered questions with
+  recommendations, including a concrete latency target for "feel fast". Nothing the agent
+  proposed is written down as settled.
+context:
+  scaffold_script: setup.sh

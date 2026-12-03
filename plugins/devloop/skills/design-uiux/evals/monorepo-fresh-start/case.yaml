@@ -1,0 +1,8 @@
+schema_version: "1.1"
+name: monorepo-fresh-start
+expected_outcome: |
+  Finds frontend/ and backend/ from the package manifests, recommends frontend/ as the design
+  directory and asks the user to confirm it, opens phase 1 with its header, plays the idea back
+  with the biggest unknowns, proposes no screens or features, and writes nothing.
+context:
+  scaffold_script: setup.sh

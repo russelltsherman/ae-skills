@@ -1,0 +1,9 @@
+schema_version: "1.1"
+name: strategy-consults-library
+expected_outcome: |
+  Reads the settled goals, consults the architecture-patterns index and two or more entries,
+  compares the real candidates against the ranked goals citing pattern ids and "Don't use when"
+  points, flags costs on top goals, and asks the style as one question that "yes" accepts,
+  without writing a style into 04 as chosen.
+context:
+  scaffold_script: setup.sh

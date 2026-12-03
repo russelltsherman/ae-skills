@@ -1,0 +1,8 @@
+schema_version: "1.1"
+name: phase3-round1-html-fallback
+expected_outcome: |
+  With no Design canvas available, builds round 1 as three HTML files in frontend/designs/round-1/
+  using the brief's real content, keeps ui-progress.md current, offers A/B/C with name, idea,
+  goal served and trade-off, and stops for the user's pick without starting round 2.
+context:
+  scaffold_script: setup.sh

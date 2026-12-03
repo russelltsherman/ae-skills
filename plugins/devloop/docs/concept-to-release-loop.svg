@@ -1,0 +1,114 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1040" width="1000" height="1040" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif">
+  <title>The concept-to-release loop</title>
+  <desc>Eight stages arranged clockwise in a loop: 1 Problem Discovery, 2 Requirements, 3 Solution Design (3a Architecture and 3b UX/UI in parallel), 4 Planning, 5 Build, 6 Verify and Harden, 7 Release, 8 Operate and Learn, which feeds back into the earlier stages.</desc>
+
+  <rect width="1000" height="1040" fill="#ffffff"/>
+
+  <!-- Title -->
+  <text x="500" y="52" text-anchor="middle" font-size="30" font-weight="700" fill="#111827">From Concept to Release</text>
+  <text x="500" y="82" text-anchor="middle" font-size="16" fill="#6b7280">a loop, not a line: each stage retires the biggest remaining risk</text>
+
+  <!-- Loop ring -->
+  <circle cx="500" cy="540" r="330" fill="none" stroke="#9ca3af" stroke-width="4"/>
+
+  <!-- Clockwise direction arrows on the ring -->
+  <g fill="#6b7280">
+    <path d="M-11,-10 L13,0 L-11,10 Z" transform="translate(626.3,235.1) rotate(22.5)"/>
+    <path d="M-11,-10 L13,0 L-11,10 Z" transform="translate(804.9,413.7) rotate(67.5)"/>
+    <path d="M-11,-10 L13,0 L-11,10 Z" transform="translate(804.9,666.3) rotate(112.5)"/>
+    <path d="M-11,-10 L13,0 L-11,10 Z" transform="translate(626.3,844.9) rotate(157.5)"/>
+    <path d="M-11,-10 L13,0 L-11,10 Z" transform="translate(373.7,844.9) rotate(202.5)"/>
+    <path d="M-11,-10 L13,0 L-11,10 Z" transform="translate(195.1,666.3) rotate(247.5)"/>
+    <path d="M-11,-10 L13,0 L-11,10 Z" transform="translate(195.1,413.7) rotate(292.5)"/>
+    <path d="M-11,-10 L13,0 L-11,10 Z" transform="translate(373.7,235.1) rotate(337.5)"/>
+  </g>
+
+  <!-- 1 Problem Discovery (Discover) -->
+  <g>
+    <rect x="400" y="168" width="200" height="84" rx="14" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+    <text x="500" y="202" text-anchor="middle" font-size="17" font-weight="700" fill="#1e3a8a">1 · Problem Discovery</text>
+    <text x="500" y="228" text-anchor="middle" font-size="14" font-style="italic" fill="#1e40af">Worth solving? For whom?</text>
+  </g>
+
+  <!-- 2 Requirements (Discover) -->
+  <g>
+    <rect x="633" y="265" width="200" height="84" rx="14" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+    <text x="733" y="299" text-anchor="middle" font-size="17" font-weight="700" fill="#1e3a8a">2 · Requirements</text>
+    <text x="733" y="325" text-anchor="middle" font-size="14" font-style="italic" fill="#1e40af">What must it do, how well?</text>
+  </g>
+
+  <!-- 3 Solution Design (Design): 3a and 3b in parallel -->
+  <g>
+    <rect x="705" y="468" width="250" height="144" rx="14" fill="#ede9fe" stroke="#7c3aed" stroke-width="2"/>
+    <text x="830" y="492" text-anchor="middle" font-size="17" font-weight="700" fill="#4c1d95">3 · Solution Design</text>
+    <rect x="715" y="503" width="108" height="98" rx="10" fill="#ffffff" stroke="#7c3aed" stroke-width="1.5"/>
+    <text x="769" y="528" text-anchor="middle" font-size="15" font-weight="700" fill="#4c1d95">3a · Arch.</text>
+    <text x="769" y="552" text-anchor="middle" font-size="12.5" font-style="italic" fill="#5b21b6">How will it</text>
+    <text x="769" y="569" text-anchor="middle" font-size="12.5" font-style="italic" fill="#5b21b6">meet the NFRs?</text>
+    <text x="830" y="558" text-anchor="middle" font-size="18" font-weight="700" fill="#7c3aed">⇄</text>
+    <rect x="837" y="503" width="108" height="98" rx="10" fill="#ffffff" stroke="#7c3aed" stroke-width="1.5"/>
+    <text x="891" y="528" text-anchor="middle" font-size="15" font-weight="700" fill="#4c1d95">3b · UX/UI</text>
+    <text x="891" y="552" text-anchor="middle" font-size="12.5" font-style="italic" fill="#5b21b6">How will</text>
+    <text x="891" y="569" text-anchor="middle" font-size="12.5" font-style="italic" fill="#5b21b6">people use it?</text>
+  </g>
+
+  <!-- 4 Planning (Deliver) -->
+  <g>
+    <rect x="633" y="731" width="200" height="84" rx="14" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+    <text x="733" y="765" text-anchor="middle" font-size="17" font-weight="700" fill="#14532d">4 · Planning</text>
+    <text x="733" y="791" text-anchor="middle" font-size="14" font-style="italic" fill="#166534">In what order, by whom?</text>
+  </g>
+
+  <!-- 5 Build (Deliver) -->
+  <g>
+    <rect x="400" y="828" width="200" height="84" rx="14" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+    <text x="500" y="862" text-anchor="middle" font-size="17" font-weight="700" fill="#14532d">5 · Build</text>
+    <text x="500" y="888" text-anchor="middle" font-size="14" font-style="italic" fill="#166534">Make it, verify as you go</text>
+  </g>
+
+  <!-- 6 Verify & Harden (Ship) -->
+  <g>
+    <rect x="167" y="731" width="200" height="84" rx="14" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+    <text x="267" y="765" text-anchor="middle" font-size="17" font-weight="700" fill="#78350f">6 · Verify &amp; Harden</text>
+    <text x="267" y="791" text-anchor="middle" font-size="14" font-style="italic" fill="#92400e">Is it actually ready?</text>
+  </g>
+
+  <!-- 7 Release (Ship) -->
+  <g>
+    <rect x="70" y="498" width="200" height="84" rx="14" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+    <text x="170" y="532" text-anchor="middle" font-size="17" font-weight="700" fill="#78350f">7 · Release</text>
+    <text x="170" y="558" text-anchor="middle" font-size="14" font-style="italic" fill="#92400e">Ship it safely</text>
+  </g>
+
+  <!-- 8 Operate & Learn (Learn) -->
+  <g>
+    <rect x="167" y="265" width="200" height="84" rx="14" fill="#ffe4e6" stroke="#e11d48" stroke-width="2"/>
+    <text x="267" y="299" text-anchor="middle" font-size="17" font-weight="700" fill="#881337">8 · Operate &amp; Learn</text>
+    <text x="267" y="325" text-anchor="middle" font-size="14" font-style="italic" fill="#9f1239">Did it work?</text>
+  </g>
+
+  <!-- Centre: feedback routes from stage 8 -->
+  <g>
+    <rect x="335" y="395" width="330" height="290" rx="16" fill="#f9fafb" stroke="#e11d48" stroke-width="1.5" stroke-dasharray="6 5"/>
+    <text x="500" y="425" text-anchor="middle" font-size="16" font-weight="700" fill="#881337">What 8 learns feeds back</text>
+    <g font-size="14" fill="#374151">
+      <text x="355" y="460">Problem misunderstood</text>      <text x="645" y="460" text-anchor="end" font-weight="700">→ 1</text>
+      <text x="355" y="491">Users need more</text>            <text x="645" y="491" text-anchor="end" font-weight="700">→ 2</text>
+      <text x="355" y="522">Can't meet load, cost, SLOs</text><text x="645" y="522" text-anchor="end" font-weight="700">→ 3a</text>
+      <text x="355" y="553">Users struggle with a flow</text> <text x="645" y="553" text-anchor="end" font-weight="700">→ 3b</text>
+      <text x="355" y="584">Delivery slow or unpredictable</text><text x="645" y="584" text-anchor="end" font-weight="700">→ 4, 5</text>
+      <text x="355" y="615">Releases cause incidents</text>   <text x="645" y="615" text-anchor="end" font-weight="700">→ 6, 7</text>
+    </g>
+    <text x="500" y="660" text-anchor="middle" font-size="13" font-style="italic" fill="#6b7280">Stages 2 ⇄ 3 also loop many times</text>
+  </g>
+
+  <!-- Legend -->
+  <g font-size="14" fill="#374151">
+    <rect x="148" y="968" width="18" height="18" rx="4" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/><text x="174" y="982">Discover</text>
+    <rect x="288" y="968" width="18" height="18" rx="4" fill="#ede9fe" stroke="#7c3aed" stroke-width="1.5"/><text x="314" y="982">Design</text>
+    <rect x="414" y="968" width="18" height="18" rx="4" fill="#dcfce7" stroke="#16a34a" stroke-width="1.5"/><text x="440" y="982">Deliver</text>
+    <rect x="544" y="968" width="18" height="18" rx="4" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/><text x="570" y="982">Ship</text>
+    <rect x="650" y="968" width="18" height="18" rx="4" fill="#ffe4e6" stroke="#e11d48" stroke-width="1.5"/><text x="676" y="982">Learn</text>
+    <text x="500" y="1018" text-anchor="middle" font-size="12" fill="#9ca3af">NFRs = Non-Functional Requirements · SLOs = Service Level Objectives</text>
+  </g>
+</svg>

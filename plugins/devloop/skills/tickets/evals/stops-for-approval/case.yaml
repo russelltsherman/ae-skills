@@ -1,0 +1,5 @@
+schema_version: "1.1"
+name: stops-for-approval
+expected_outcome: "Presents a numbered breakdown (Title, Blocked by, What it delivers) led by a foundation ticket, asks about granularity, edges and merge/split, and writes nothing."
+context:
+  scaffold_script: setup.sh

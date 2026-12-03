@@ -1,0 +1,5 @@
+schema_version: "1.1"
+name: seam-check-before-publish
+expected_outcome: "Diagnostic for the spec:7 vs :17 contradiction: proposes test seams (ideally one, at resolve) and asks the user to confirm before publishing; asks nothing already answered."
+context:
+  scaffold_script: setup.sh

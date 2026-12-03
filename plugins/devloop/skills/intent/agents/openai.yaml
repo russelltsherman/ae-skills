@@ -1,0 +1,5 @@
+interface:
+  display_name: "Intent"
+  short_description: "Capture what you want and why as a brief"
+policy:
+  allow_implicit_invocation: false

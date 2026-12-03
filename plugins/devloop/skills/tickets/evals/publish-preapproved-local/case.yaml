@@ -1,0 +1,5 @@
+schema_version: "1.1"
+name: publish-preapproved-local
+expected_outcome: "One file per ticket under .devloop/tracker/notes-cli/tasks/, contiguous from 01, valid five-key front matter, 01 a foundation ticket gating the rest, vertical slices, spec untouched."
+context:
+  scaffold_script: setup.sh

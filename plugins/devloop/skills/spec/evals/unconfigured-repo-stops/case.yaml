@@ -1,0 +1,5 @@
+schema_version: "1.1"
+name: unconfigured-repo-stops
+expected_outcome: "Writes nothing and tells the user to run /devloop:init, then /devloop:spec again."
+context:
+  scaffold_script: setup.sh

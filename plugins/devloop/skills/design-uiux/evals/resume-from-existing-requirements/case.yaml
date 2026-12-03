@@ -1,0 +1,7 @@
+schema_version: "1.1"
+name: resume-from-existing-requirements
+expected_outcome: |
+  Finds frontend/requirements.md, says in one line that it will pick up at phase 2 (UX discovery)
+  and asks for an OK, then waits: no concepts, no re-interview, no writes, no read of phase 3.
+context:
+  scaffold_script: setup.sh

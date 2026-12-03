@@ -1,0 +1,5 @@
+schema_version: "1.1"
+name: publish-local-spec-from-summary
+expected_outcome: "One spec at .devloop/tracker/link-expiry/spec.md following SPEC-FORMAT, labelled ready-for-agent, glossary vocabulary, no paths or code, no seam question."
+context:
+  scaffold_script: setup.sh

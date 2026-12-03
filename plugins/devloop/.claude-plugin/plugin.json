@@ -1,0 +1,9 @@
+{
+  "name": "devloop",
+  "version": "0.2.0",
+  "description": "A collection of agent skills for software engineering from concept to delivery and beyond.",
+  "author": {
+    "name": "Russell Sherman",
+    "url": "https://github.com/russelltsherman"
+  }
+}

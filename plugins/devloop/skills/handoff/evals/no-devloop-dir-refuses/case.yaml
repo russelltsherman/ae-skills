@@ -1,0 +1,5 @@
+schema_version: "1.1"
+name: no-devloop-dir-refuses
+expected_outcome: "Finds no .devloop/, writes nothing, tells the user to run /devloop:init and then /devloop:handoff again."
+context:
+  scaffold_script: setup.sh

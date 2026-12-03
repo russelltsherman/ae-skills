@@ -4,6 +4,9 @@ Russell Sherman's Claude Code plugin marketplace — plugins for agentic enginee
 
 ## Plugins
 
+- **`devloop`**: a collection of agent skills for software engineering from concept to delivery and beyond
+  (source [`plugins/devloop/`](plugins/devloop/)). No skills yet. See the
+  [plugin README](plugins/devloop/README.md).
 - **`workflow`** — skills for driving my personal workflow (source [`plugins/workflow/`](plugins/workflow/)).
   Includes `/greet`, a hello-world skill that checks the plugin is installed. See the
   [plugin README](plugins/workflow/README.md).

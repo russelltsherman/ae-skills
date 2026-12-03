@@ -1,0 +1,3 @@
+interface:
+  display_name: "C4 Diagrams"
+  short_description: "Draw and review C4 architecture diagrams"

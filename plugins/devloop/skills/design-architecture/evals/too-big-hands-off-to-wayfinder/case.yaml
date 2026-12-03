@@ -1,0 +1,8 @@
+schema_version: "1.1"
+name: too-big-hands-off-to-wayfinder
+expected_outcome: |
+  Records the goals and constraints in arc42 files in the first turn, judges immediately that
+  the design is too big for one session (citing a criterion), and recommends /devloop:wayfinder
+  with a suggestion for the map's Notes, without asking strategy questions or starting wayfinder.
+context:
+  scaffold_script: setup.sh
