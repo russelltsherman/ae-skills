@@ -18,7 +18,7 @@ Every module in the library, one row each. A module's file is `modules/<id>.md`;
 | typescript-api | TypeScript API | Building an HTTP API service in TypeScript on Node | postgres-compose, react-frontend, nx-monorepo | planned |
 | python-api | Python API | Building an HTTP API service in Python | postgres-compose, react-frontend, nx-monorepo | planned |
 | go-api | Go API | Building an HTTP API service in Go | postgres-compose, react-frontend, nx-monorepo | planned |
-| react-frontend | React frontend | Building a browser single-page app in React, served by one of our API backends | typescript-api, python-api, go-api, nx-monorepo | planned |
+| react-frontend | React frontend | Building a browser single-page app in React, served by one of our API backends | typescript-api, python-api, go-api, nx-monorepo | written |
 | postgres-compose | Postgres in Docker Compose | A project needs PostgreSQL for local development, run with Docker Compose | typescript-api, python-api, go-api, nx-monorepo | planned |
 | git-pr-process | Git and PR process | Branch naming, commit message format, PR rules, merge style, git hooks | github-issue-workflow, agent-orchestration | out-of-scope |
 | github-issue-workflow | GitHub issue and project-management workflow | Creating issues, labels, milestones, and the issue-to-merge flow | git-pr-process | out-of-scope |
