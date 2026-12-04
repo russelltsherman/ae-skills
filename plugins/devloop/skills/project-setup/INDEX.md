@@ -14,7 +14,7 @@ Every module in the library, one row each. A module's file is `modules/<id>.md`;
 
 | id | name | use when | pairs with | status |
 |---|---|---|---|---|
-| nx-monorepo | Nx monorepo | Several apps or packages (any mix of TypeScript, Go, Python, infra) live in one repo managed by Nx | typescript-api, react-frontend, go-api, python-api, postgres-compose | planned |
+| nx-monorepo | Nx monorepo | Several apps or packages (any mix of TypeScript, Go, Python, infra) live in one repo managed by Nx | typescript-api, react-frontend, go-api, python-api, postgres-compose | written |
 | typescript-api | TypeScript API | Building an HTTP API service in TypeScript on Node | postgres-compose, react-frontend, nx-monorepo | planned |
 | python-api | Python API | Building an HTTP API service in Python | postgres-compose, react-frontend, nx-monorepo | written |
 | go-api | Go API | Building an HTTP API service in Go | postgres-compose, react-frontend, nx-monorepo | planned |
