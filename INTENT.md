@@ -47,10 +47,19 @@ Our project-setup preferences currently live in one monolithic document, a gist 
 - Modules do not pin specific versions: when we start new projects we normally select the latest versions.
 - The gist is the baseline for everything it covers, including the Python API conventions and the React frontend conventions.
 - Where the gist is missing coverage (TypeScript API, Nx, Go), research establishes a baseline, and the operator then reviews it.
+- Research notes live in `.devloop/research/` (Go API, TypeScript API, Nx, and gist-vs-upstream gaps), verified against live docs on 2026-12-04. Anything in them not listed below is still a draft.
+- **Versions:** modules name no versions; a project records the latest versions when it's created. Exception: when the latest release breaks its tooling, use the newest version that works (e.g. TypeScript: the newest version typescript-eslint accepts; Prisma's `latest` is a release candidate).
+- **Frontend packaging:** bundle the frontend into the backend image for production; run the Vite dev server in development.
+- **Coverage:** one threshold, enforced in config.
+- **Local dev and test database (Python):** the module offers both SQLite and Postgres, and each project chooses.
+- **Linting (TypeScript API and React frontend):** ESLint (flat config + typescript-eslint) plus Prettier, for both. Not Oxlint.
+- **Python stack (approved):** uv; FastAPI (`fastapi[standard]`, `fastapi dev`/`fastapi run`); SQLAlchemy 2.x async (`sqlalchemy[asyncio]`), with no driver named; Alembic with the async template and a naming convention; pydantic-settings via `model_config`; Pydantic schemas for all bodies; UUID PKs, `mapped_column`, JSONB, `created_at`/`updated_at`; `app/` package with `api/`, `services/`, `models/`; router auto-discovery via `pkgutil` kept as a house rule; `lifespan` with engine disposal; `GET /health`; pytest (native `[tool.pytest]`, importlib mode) + pytest-asyncio auto mode, DeprecationWarnings not hidden; ruff for lint and format (`E`,`F`,`I`,`UP`,`B`,`SIM`, target from `requires-python`); `seed_dev.py`; multi-stage Dockerfile with uv two-step sync, `fastapi run`, non-root; Postgres in `compose.yaml` with a healthcheck and the `db` service name in `DATABASE_URL`.
+- **TypeScript API stack (approved):** Node Active LTS (`node:lts` tags); ESM; tsconfig extends `@tsconfig/node-lts` + `@tsconfig/strictest` with `erasableSyntaxOnly` and `verbatimModuleSyntax`; dev via Node type stripping + `node --watch` + `--env-file-if-exists`; `tsc` build with `rewriteRelativeImportExtensions`; no enums/decorators/parameter properties/namespaces, `#` subpath imports; Fastify; Zod via `@fastify/type-provider-zod`; `@fastify/swagger`; Drizzle over `pg` (install `latest`, note the live docs describe 1.0) with `drizzle-kit generate` SQL migrations; Zod-validated config; pino; `close-with-grace`; `/healthz` + `/readyz`; listen on `0.0.0.0`; Vitest + `app.inject()` + Testcontainers Postgres; pnpm installed explicitly (no Corepack) with `allowBuilds`; multi-stage `node:lts-slim` image, non-root, `pnpm --filter <api> --prod deploy`.
+- **React frontend (partial):** Node version declared in `.nvmrc`.
+- **Nx (partial):** internal libraries go in `dependencies`; Go and Python projects use the community Nx plugins.
+- **Go (partial):** stdlib `net/http` routing, pgx + sqlc, goose, `log/slog`, golangci-lint.
 
 ## Open questions
 
-- Research needed: a Go baseline (preferred libraries, layout, tooling), and what's missing for TypeScript API and Nx.
-- The gist contradicts itself in places, and the operator should pick: coverage target (≥85% vs "ideally ≥90%"); NiceGUI preferred for Python UIs vs a React/Vite frontend; frontend as its own Compose container vs bundled into the backend image by a multi-stage Dockerfile.
-- The gist's backend examples are partly SQLite-local / Postgres-prod (e.g. the seed script). That conflicts with "Postgres running in Docker Compose" for local dev and needs confirming.
+- Approve the remaining research drafts for the React frontend, Nx and Go modules (see `.devloop/research/`).
 - Whether to keep or drop gist conventions that are actually process rules embedded in stack sections (e.g. "Rules for Agents", the `make test` before commit rule).
