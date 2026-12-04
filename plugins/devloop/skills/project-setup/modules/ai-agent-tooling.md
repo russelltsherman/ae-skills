@@ -1,8 +1,10 @@
 # AI / agent tooling (out of scope)
 
-**Status: out of scope.** Covers adding model calls or an agent framework to a project's own code (e.g. Gemini, Google ADK, MCP). Agents that help build the project are `agent-orchestration`, not this module. This module holds no guidance yet; nothing here is house style.
+**Status: out of scope.** Covers adding model calls or an agent framework to a project's own code (e.g. Gemini, Google ADK, MCP). This module holds no guidance yet; nothing here is house style.
 
 ## Material for when this module is written
+
+Scope boundary (a library note, not from the gist): agents that help build the project belong to `agent-orchestration`; this module covers model calls in the project's own code.
 
 Unreviewed notes from the project-setup gist (`PROJECT.md`, sections "Tech Stack: AI / Agent", "Repository Structure", "Environment & Secrets"):
 

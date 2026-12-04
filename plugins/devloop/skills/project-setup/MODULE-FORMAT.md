@@ -14,7 +14,7 @@ Promoting an `out-of-scope` stub works the same way: rewrite its file in this fo
 
 - **Approved only.** Every convention is one the operator approved (see the repo's `INTENT.md`). A research finding not yet approved stays out.
 - **Prescribe, don't survey.** State the choice and, in a clause, why. Alternatives stay in the research notes.
-- **No versions.** Follow the versions rule in [SHARED-RULES.md](SHARED-RULES.md). A minimum version appears only as the fact of when a feature arrived ("Go 1.22+ routing patterns"). Write each trap as a rule ("the newest TypeScript that typescript-eslint accepts"), not a number.
+- **No versions.** Follow the versions rule in [SHARED-RULES.md](SHARED-RULES.md). A minimum version appears only as the fact of when a feature arrived ("Go 1.22+ routing patterns"). Write each trap as a rule ("the newest release the linter accepts"), not a number.
 - **Reference shared rules; don't restate them.** Health endpoints, coverage, frontend packaging and linting live in SHARED-RULES.md. A module says only how its stack meets them.
 - **Cite sources.** Link the primary source for each researched convention. Maintainers re-verify against those links; the research notes behind this library live in the repo at `.devloop/research/`.
 
@@ -25,7 +25,8 @@ Promoting an `out-of-scope` stub works the same way: rewrite its file in this fo
 
 <One paragraph: what this module covers and the shape of a project that uses it.>
 
-**Pairs with:** `<id>`, `<id>` (and what each pairing changes, in one line each)
+**Pairs with:**
+- `<id>`: what this pairing changes, in one line.
 
 ## Create
 ## Layout

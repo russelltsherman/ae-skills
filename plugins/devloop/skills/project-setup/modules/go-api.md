@@ -69,7 +69,7 @@ internal/<domain>/   # handlers, services, queries for one area of the domain
 - Handler tests use `net/http/httptest` (`NewRecorder` for a handler, `NewServer` for the full router).
 - Database tests use the testcontainers-go Postgres module, with Snapshot/Restore so each test gets a clean database without a new container.
 - Run tests with `-race`. The race detector needs cgo and a C compiler, so the race run is its own CI job with cgo enabled, separate from the `CGO_ENABLED=0` image build.
-- Coverage threshold: [SHARED-RULES.md](../SHARED-RULES.md) sets it. `go test` has no threshold setting, and the library has no approved way to enforce one for Go yet: ask the operator.
+- Coverage threshold: [SHARED-RULES.md](../SHARED-RULES.md) sets it. `go test` has no threshold setting, so a CI step enforces it (see CI).
 
 ## Linting and formatting
 
@@ -80,7 +80,16 @@ internal/<domain>/   # handlers, services, queries for one area of the domain
 
 ## CI
 
-Every run checks formatting with `gofmt`, then runs `go vet`, `golangci-lint run`, `govulncheck ./...`, and `go test -race ./...` in a job with cgo enabled and a C compiler. In an Nx repo, CI comes from `nx-monorepo`.
+Every run checks formatting with `gofmt`, then runs `go vet`, `golangci-lint run`, `govulncheck ./...`, and `go test -race -coverprofile=coverage.out ./...` in a job with cgo enabled and a C compiler. In an Nx repo, CI comes from `nx-monorepo`.
+
+A step after the tests fails the job when total coverage is below the shared threshold, read from `go tool cover -func`:
+
+```sh
+min=<shared threshold>   # the value SHARED-RULES.md sets
+total=$(go tool cover -func=coverage.out | awk '/^total:/ { sub(/%/, "", $NF); print $NF }')
+awk -v t="$total" -v m="$min" 'BEGIN { exit !(t >= m) }' \
+  || { echo "coverage ${total}% is below ${min}%"; exit 1; }
+```
 
 ## Container image
 
@@ -98,6 +107,8 @@ A multi-stage `Dockerfile`:
 - `-race` fails in a `CGO_ENABLED=0` environment; keep it out of the image build.
 
 ## Sources
+
+- Coverage: [go tool cover](https://pkg.go.dev/cmd/cover)
 
 - Layout: [go.dev, Organizing a Go module](https://go.dev/doc/modules/layout#server-project)
 - Routing: [Go blog, routing enhancements](https://go.dev/blog/routing-enhancements), [net/http ServeMux](https://pkg.go.dev/net/http#ServeMux)

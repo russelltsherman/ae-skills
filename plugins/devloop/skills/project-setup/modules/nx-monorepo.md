@@ -1,8 +1,8 @@
 # Nx monorepo
 
-How we set up an Nx workspace that holds several apps and libraries in one repo: TypeScript APIs, React frontends, Go or Python services, and an `infra` project that runs Postgres in Docker Compose. The workspace is pnpm workspaces plus TypeScript project references, with tasks inferred by Nx plugins. This module covers the workspace shell; each app's own conventions come from its stack module. Cross-cutting rules (versions, health endpoints, coverage, frontend packaging, linting) live in [SHARED-RULES.md](../SHARED-RULES.md).
+How we set up an Nx workspace that holds several apps and libraries in one repo: TypeScript APIs, React frontends, Go or Python services, and an `infra` project that runs Postgres in Docker Compose. The workspace is pnpm workspaces plus TypeScript project references, with tasks inferred by Nx plugins. This module covers the workspace shell; each app's own conventions come from its stack module.
 
-**Pairs with:** load a pairing only for a part the project actually has.
+**Pairs with:**
 - `typescript-api`: the API's conventions; this module adds it with the `@nx/node` generator under `apps/`.
 - `react-frontend`: the frontend's conventions; this module adds it with the `@nx/react` generator under `apps/` instead of `pnpm create vite`.
 - `go-api`: the service's conventions; this module hosts it under `apps/` through `@nx-go/nx-go`.

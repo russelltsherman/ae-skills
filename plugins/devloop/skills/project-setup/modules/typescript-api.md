@@ -1,8 +1,11 @@
 # TypeScript API
 
-An HTTP API service in TypeScript on Node: Fastify with Zod schemas, Drizzle over Postgres, run by Node's own type stripping in development and compiled by `tsc` for production, tested with Vitest, shipped as one multi-stage `node:lts-slim` image. Cross-cutting rules (versions, health endpoints, coverage, frontend packaging, linting) live in [SHARED-RULES.md](../SHARED-RULES.md); this module says only how this stack meets them.
+An HTTP API service in TypeScript on Node: Fastify with Zod schemas, Drizzle over Postgres, run by Node's own type stripping in development and compiled by `tsc` for production, tested with Vitest, shipped as one multi-stage `node:lts-slim` image.
 
-**Pairs with:** `postgres-compose` (the local Postgres the API connects to), `nx-monorepo` (the API becomes an app in an Nx workspace, which then owns create, layout and CI), `react-frontend` (the frontend is built into this API's image and served by it).
+**Pairs with:**
+- `postgres-compose`: the local Postgres the API connects to.
+- `nx-monorepo`: the API becomes an app in an Nx workspace, which then owns create, layout and CI.
+- `react-frontend`: the frontend is built into this API's image and served by it.
 
 ## Create
 
@@ -25,7 +28,7 @@ An HTTP API service in TypeScript on Node: Fastify with Zod schemas, Drizzle ove
 - **Validation and types:** Zod through `@fastify/type-provider-zod`, Fastify's official Zod type provider, so one schema validates the request and types the handler ([Fastify Type Providers](https://fastify.dev/docs/latest/Reference/Type-Providers/)). Every route declares Zod schemas for its body, params, query and response.
 - **OpenAPI:** `@fastify/swagger`, generated from the same route schemas ([fastify-swagger](https://github.com/fastify/fastify-swagger#readme)).
 - **Database:** Drizzle ORM over `pg` (node-postgres): the schema is plain TypeScript with no codegen step ([drizzle-orm](https://github.com/drizzle-team/drizzle-orm#readme)).
-- **Migrations:** `drizzle-kit generate` writes SQL migration files, committed to git and reviewed like code ([drizzle-kit](https://www.npmjs.com/package/drizzle-kit)). The library sets no rule yet for when migrations are applied; ask the operator.
+- **Migrations:** `drizzle-kit generate` writes SQL migration files, committed to git and reviewed like code; `drizzle-kit migrate` applies them ([drizzle-kit](https://www.npmjs.com/package/drizzle-kit)). Apply them as their own step rather than at app startup: locally, a one-shot `migrate` service in Compose runs `drizzle-kit migrate` and exits, and the API service waits for it with `depends_on: { migrate: { condition: service_completed_successfully } }`; in CI and deploy, a separate step runs them before the new API version starts. The `migrate` service builds the Dockerfile's build stage (`target:`), which still has the dev dependencies `drizzle-kit` needs ([Compose depends_on](https://docs.docker.com/reference/compose-file/services/#depends_on)).
 - **Logging:** pino, through Fastify's built-in logger ([Fastify Logging](https://fastify.dev/docs/latest/Reference/Logging/)).
 - **Graceful shutdown:** `close-with-grace` wrapping `app.close()` and the `pg` pool's shutdown ([close-with-grace](https://www.npmjs.com/package/close-with-grace)).
 - **Health:** `GET /healthz` and `GET /readyz` per SHARED-RULES.md; `/readyz` checks the `pg` pool with a query.
@@ -64,8 +67,24 @@ ESLint flat config with typescript-eslint, plus Prettier, per SHARED-RULES.md. T
 
 ## CI
 
-- Inside an Nx workspace, CI comes from `nx-monorepo`.
-- A standalone API has no approved CI workflow yet; ask the operator. Whatever runs it must provide a Docker daemon for the Testcontainers tests.
+Inside an Nx workspace, CI comes from `nx-monorepo`. A standalone API gets one GitHub Actions job:
+
+```yaml
+- uses: pnpm/action-setup@<latest release>
+- uses: actions/setup-node@<latest release>
+  with:
+    node-version: lts/*
+    cache: pnpm
+- run: pnpm install
+- run: pnpm lint        # eslint . && prettier --check .
+- run: pnpm typecheck   # tsc --noEmit
+- run: pnpm test        # vitest run --coverage; fails below the shared threshold
+- run: pnpm build       # tsc
+```
+
+- Define `lint`, `typecheck`, `test` and `build` as `package.json` scripts with the commands in the comments, so CI and a developer run the same thing.
+- Take each action's latest release when the workflow is written (versions rule). `lts/*` follows the Node LTS line, as the `node:lts` image tags do. `pnpm/action-setup` reads the pnpm version from `packageManager` in `package.json`; record it there. In CI, `pnpm install` uses the frozen lockfile automatically.
+- The Testcontainers tests need a Docker daemon; GitHub-hosted Ubuntu runners provide one ([pnpm continuous integration](https://pnpm.io/continuous-integration), [actions/setup-node](https://github.com/actions/setup-node#readme)).
 
 ## Container image
 

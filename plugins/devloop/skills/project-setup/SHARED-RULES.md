@@ -9,7 +9,6 @@ Cross-cutting rules for every in-scope stack. Modules point here instead of repe
 - **Exception:** when the latest release breaks the project's tooling, use the **newest version that works**. Examples:
   - TypeScript: the newest version typescript-eslint accepts.
   - Prisma: its `latest` tag can point at a release candidate; take the newest stable release.
-- Each module lists its stack's known install-latest traps, dated, as rules of this kind.
 
 ## Health endpoints
 
@@ -21,8 +20,8 @@ Container probes and Compose healthchecks use these two paths, whatever the lang
 
 ## Coverage
 
-- One coverage threshold per project: **85%**, the gist baseline.
-- Enforced in config, so the test run fails below it: never only a CI flag or a reviewer's habit. Each module names the config setting for its test runner.
+- One coverage threshold per project: **85%**. Modules name where their test runner takes it and point here for the value.
+- Enforced by a file committed to the project, so the run fails below it: the test runner's config where it has a threshold setting, otherwise a committed CI step (Go). Each module names where its stack sets it.
 
 ## Frontend packaging
 
@@ -31,7 +30,7 @@ Container probes and Compose healthchecks use these two paths, whatever the lang
 
 ## Linting
 
-- TypeScript (API) and React: ESLint, flat config with typescript-eslint, plus Prettier for formatting. Not Oxlint.
+- TypeScript (API) and React: ESLint, flat config with typescript-eslint, plus Prettier for formatting. Keep ESLint even where a scaffold offers Oxlint.
 - Other languages: the linter and formatter their module names.
 
 ## Sources

@@ -1,6 +1,6 @@
 # Python API
 
-An HTTP API service in Python: FastAPI on async SQLAlchemy, managed by uv, with code in one `app/` package. The project lives in its own directory (`backend/` in a single-app repo; `apps/<name>` under `nx-monorepo`), with its own `pyproject.toml` and `uv.lock`. Apply [SHARED-RULES.md](../SHARED-RULES.md) alongside this module; the sections below say only how this stack meets those rules.
+An HTTP API service in Python: FastAPI on async SQLAlchemy, managed by uv, with code in one `app/` package. The project lives in its own directory (`backend/` in a single-app repo; `apps/<name>` under `nx-monorepo`), with its own `pyproject.toml` and `uv.lock`.
 
 **Pairs with:**
 - `postgres-compose`: runs the local Postgres; `DATABASE_URL` names the `db` service as its host inside Compose.
@@ -110,12 +110,12 @@ addopts = ["--import-mode=importlib", "--cov=app", "--cov-report=term-missing"]
 asyncio_mode = "auto"
 
 [tool.coverage.report]
-fail_under = 85
+fail_under = <shared threshold>  # the value SHARED-RULES.md sets
 ```
 
 - Native `[tool.pytest]` table, importlib import mode, pytest-asyncio auto mode: test functions and fixtures are plain `async def`. Keep to that one async runner; auto mode and the `anyio` marker don't mix.
 - **Warnings stay visible.** pytest shows DeprecationWarning by default so code stays current; leave that on. Silence a specific warning by its message only when it comes from a dependency you can't change.
-- **Coverage:** `fail_under = 85` in `[tool.coverage.report]` fails the run below the shared threshold (SHARED-RULES.md); pytest-cov reads it.
+- **Coverage:** `fail_under` in `[tool.coverage.report]`, set to the shared threshold (SHARED-RULES.md), fails the run below it; pytest-cov reads it.
 - **Database fixtures** (`tests/conftest.py`): tests run against the project's chosen database. Override `get_db` with `app.dependency_overrides` to hand the app the test session. On in-memory SQLite, use `StaticPool` so every async context shares the one connection.
 - Every feature gets tests covering edge cases: empty inputs, missing auth, invalid data, error paths.
 
@@ -173,7 +173,7 @@ CMD ["fastapi", "run", "app/main.py", "--port", "8000"]
 - `fastapi run` in exec form (production mode, listens on `0.0.0.0`); the venv is on `PATH`, so no `uv run` at runtime. Runs as the non-root `USER`.
 - `.dockerignore` lists at least `.venv`, `.env`, `__pycache__`, so the host venv and secrets never enter the build context.
 - With `react-frontend`, a first stage builds the frontend and the runtime stage copies the build output in (SHARED-RULES.md, frontend packaging).
-- Container probes use `/healthz` and `/readyz`.
+- Container probes use the health endpoints in SHARED-RULES.md.
 
 ## Install-latest traps (as of December 2026)
 

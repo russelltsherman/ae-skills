@@ -7,7 +7,7 @@ description: 'House conventions for setting up and structuring projects in our s
 
 This skill is a reference library of how we set up projects. It has no output of its own: it tells whatever workflow is running (another skill, or you setting up or changing a project) what our conventions are for the stack in front of it.
 
-Its value is that it states **approved** choices. Anything you add from general knowledge is not house style, and must never be presented as if it were.
+Its value is that it states **approved** choices. Label anything you add from general knowledge as your own suggestion, so it stays distinct from house style.
 
 ## Procedure
 
@@ -17,10 +17,7 @@ Its value is that it states **approved** choices. Anything you add from general 
 
 3. **Read `${CLAUDE_SKILL_DIR}/SHARED-RULES.md`.** It holds the cross-cutting rules (versions, health endpoints, coverage, frontend packaging, linting) that every module relies on and none repeats. It applies to every stack the index lists as in scope.
 
-4. **Act on each picked row by its status:**
-   - `written`: read `${CLAUDE_SKILL_DIR}/modules/<id>.md` and apply it. Modules prescribe; follow the stated choice rather than surveying alternatives.
-   - `planned`: the stack is in scope but the library has **no content for it yet**. Say so plainly, apply the shared rules, and ask the operator for anything else that would otherwise be a convention. If you offer general knowledge, label it as your suggestion, not house style.
-   - `out-of-scope`: the topic is deliberately **out of scope** for the library. Say so plainly, and treat the question as an ordinary one outside house style. The stub at `${CLAUDE_SKILL_DIR}/modules/<id>.md` records material kept for a future module; it is unreviewed, so never present it as our convention.
+4. **Act on each picked row by its status,** as the status table in `INDEX.md` says. A `written` module prescribes: follow its stated choice rather than surveying alternatives.
 
 5. **Answer or apply.** Name the module ids you used (e.g. `python-api`). When a module and an existing project disagree, the project's own recorded decisions (its ADRs, `AGENTS.md` / `CLAUDE.md`) win: point out the difference rather than silently changing it.
 
@@ -28,4 +25,3 @@ Its value is that it states **approved** choices. Anything you add from general 
 
 - The library names no versions. Pick the latest releases when a project is created, following the versions rule in `SHARED-RULES.md`.
 - Never state a library rule more strongly than its module does. If a module looks outdated against what you can see (a tool's live docs, a failing install), say so rather than silently overriding it.
-- Maintainers: module structure is defined in `${CLAUDE_SKILL_DIR}/MODULE-FORMAT.md`.

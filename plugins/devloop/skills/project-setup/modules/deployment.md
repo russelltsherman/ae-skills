@@ -2,9 +2,9 @@
 
 **Status: out of scope.** Covers how a project is packaged for and deployed to its runtime environments (e.g. Helm charts on GKE), and how production secrets are held. This module holds no guidance yet; nothing here is house style.
 
-The container image a project builds is not deployment: each stack module covers its own Dockerfile, and `SHARED-RULES.md` covers frontend packaging.
-
 ## Material for when this module is written
+
+Scope boundary (a library note, not from the gist): the container image a project builds is not deployment: each stack module covers its own Dockerfile, and `SHARED-RULES.md` covers frontend packaging.
 
 Unreviewed notes from the project-setup gist (`PROJECT.md`, sections "Deployment", "Environment & Secrets", "Tech Stack: Infrastructure"):
 

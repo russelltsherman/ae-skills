@@ -4,11 +4,11 @@ Every module in the library, one row each. A module's file is `modules/<id>.md`;
 
 ## Status
 
-| status | meaning | file |
+| status | meaning and what to do | file |
 |---|---|---|
-| `written` | In scope, approved content. Apply it. | `modules/<id>.md` |
-| `planned` | In scope, no content yet. Say the library has nothing for it yet. | none yet |
-| `out-of-scope` | Deliberately outside the library for now. Say so; the stub's notes are not house style. | `modules/<id>.md` (stub) |
+| `written` | In scope, approved content. Read the module and apply it. | `modules/<id>.md` |
+| `planned` | In scope, no content yet. Tell the operator the library has nothing for it yet, apply the shared rules, and ask the operator for any other convention; label general knowledge as your suggestion. | none yet |
+| `out-of-scope` | Deliberately outside the library for now. Tell the operator so, and answer as an ordinary question outside house style. The stub holds unreviewed material for a future module; treat it as notes, not convention. | `modules/<id>.md` (stub) |
 
 ## Modules
 

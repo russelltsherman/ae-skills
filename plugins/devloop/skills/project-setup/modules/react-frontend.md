@@ -1,6 +1,6 @@
 # React frontend
 
-A browser single-page app in React and TypeScript, built with Vite and served by one of our API backends. The app talks to its backend through relative `/api` URLs: in development the Vite dev server proxies them, in production the backend serves both the built files and `/api` from one origin. The rules in [SHARED-RULES.md](../SHARED-RULES.md) apply; this module says how a React frontend meets them.
+A browser single-page app in React and TypeScript, built with Vite and served by one of our API backends. The app talks to its backend through relative `/api` URLs: in development the Vite dev server proxies them, in production the backend serves both the built files and `/api` from one origin.
 
 **Pairs with:**
 - `typescript-api`, `python-api`, `go-api`: the backend serves `/api` and, in production, the files this module builds. Its Dockerfile gets the frontend build stage (see Container image) and its module says where the static files go.
@@ -64,42 +64,7 @@ frontend/
 
 Import routing APIs from `react-router`, and DOM-specific ones from `react-router/dom`.
 
-## Configuration
-
-### `vite.config.ts`
-
-```ts
-/// <reference types="vitest/config" />
-import { defineConfig } from 'vite'
-import react from '@vitejs/plugin-react'
-import tailwindcss from '@tailwindcss/vite'
-
-export default defineConfig({
-  plugins: [react(), tailwindcss()],
-  server: {
-    proxy: {
-      // backend URL: the Compose service name inside a container, localhost on the host
-      '/api': 'http://<backend-host>:<backend-port>',
-    },
-  },
-  test: {
-    environment: 'jsdom',
-    setupFiles: ['./src/test/setup.ts'],
-    coverage: {
-      provider: 'v8',
-      include: ['src/**/*.{ts,tsx}'],
-      thresholds: { lines: 85, functions: 85, branches: 85, statements: 85 },
-    },
-  },
-})
-```
-
-- Keep the React plugin the template wrote; add `tailwindcss()` beside it.
-- `coverage.include` makes untested files count against the threshold. The threshold value is the shared coverage rule; `coverage.thresholds` is where Vitest enforces it.
-
-### Tailwind CSS
-
-`src/index.css` starts with `@import "tailwindcss";`. Theme customisation goes in an `@theme` block in that CSS. Create no `tailwind.config.js`: the CSS-first setup has no JS config file, and a JS config is no longer detected automatically.
+Use React Router's **declarative mode** (`<BrowserRouter>` with `<Routes>`) by default. Switch to **data mode** (`createBrowserRouter` with `<RouterProvider>`) when routes need loaders or actions.
 
 ### API client and auth pattern (`src/lib/api.ts`, `src/context/`)
 
@@ -132,6 +97,44 @@ api.interceptors.response.use(
 ```
 
 Every component calls the backend through `api`, never a bare `axios` or `fetch`, so the token and the 401 handling apply everywhere.
+
+## Configuration
+
+### `vite.config.ts`
+
+```ts
+/// <reference types="vitest/config" />
+import { defineConfig } from 'vite'
+import react from '@vitejs/plugin-react'
+import tailwindcss from '@tailwindcss/vite'
+
+export default defineConfig({
+  plugins: [react(), tailwindcss()],
+  server: {
+    proxy: {
+      // backend URL: the Compose service name inside a container, localhost on the host
+      '/api': 'http://<backend-host>:<backend-port>',
+    },
+  },
+  test: {
+    environment: 'jsdom',
+    setupFiles: ['./src/test/setup.ts'],
+    coverage: {
+      provider: 'v8',
+      include: ['src/**/*.{ts,tsx}'],
+      // each metric set to the shared threshold from SHARED-RULES.md
+      thresholds: { lines: T, functions: T, branches: T, statements: T },
+    },
+  },
+})
+```
+
+- Keep the React plugin the template wrote; add `tailwindcss()` beside it.
+- `coverage.include` makes untested files count against the threshold. `T` stands for the shared coverage threshold (SHARED-RULES.md); `coverage.thresholds` is where Vitest enforces it.
+
+### Tailwind CSS
+
+`src/index.css` starts with `@import "tailwindcss";`. Theme customisation goes in an `@theme` block in that CSS. Create no `tailwind.config.js`: the CSS-first setup has no JS config file, and a JS config is no longer detected automatically.
 
 ### `package.json` scripts
 
