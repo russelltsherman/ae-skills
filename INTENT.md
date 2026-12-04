@@ -32,7 +32,6 @@ Our project-setup preferences currently live in one monolithic document, a gist 
 - GitHub issue and project-management workflow.
 - Deployment (e.g. Helm / GKE).
 - Agent-orchestration workflow.
-- NiceGUI (Python UI).
 - Mobile (React Native / Expo).
 - AI / agent tooling (e.g. Gemini, ADK).
 
@@ -49,6 +48,7 @@ Our project-setup preferences currently live in one monolithic document, a gist 
 - Where the gist is missing coverage (TypeScript API, Nx, Go), research establishes a baseline, and the operator then reviews it.
 - Research notes live in `.devloop/research/` (Go API, TypeScript API, Nx, and gist-vs-upstream gaps), verified against live docs on 2026-12-04. Anything in them not listed below is still a draft.
 - **Versions:** modules name no versions; a project records the latest versions when it's created. Exception: when the latest release breaks its tooling, use the newest version that works (e.g. TypeScript: the newest version typescript-eslint accepts; Prisma's `latest` is a release candidate).
+- **NiceGUI:** dropped entirely: no module and no stub; the gist's "Python projects prefer NiceGUI" guidance is not carried over.
 - **Frontend packaging:** bundle the frontend into the backend image for production; run the Vite dev server in development.
 - **Coverage:** one threshold, enforced in config.
 - **Local dev and test database (Python):** the module offers both SQLite and Postgres, and each project chooses.
@@ -63,5 +63,4 @@ Our project-setup preferences currently live in one monolithic document, a gist 
 
 - Health endpoints: `/healthz` + `/readyz` everywhere, or each stack keeps its own (Python currently uses the gist's `GET /health`)?
 - Nx: should the module say "if a community plugin doesn't support the current Nx major, use `nx:run-commands`"?
-- React: keep the gist's guidance that Python projects prefer NiceGUI and React is for standalone or public-facing apps?
 - Whether to keep or drop gist conventions that are actually process rules embedded in stack sections (e.g. "Rules for Agents", the `make test` before commit rule).
