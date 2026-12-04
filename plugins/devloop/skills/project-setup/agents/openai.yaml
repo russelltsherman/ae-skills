@@ -1,0 +1,3 @@
+interface:
+  display_name: "Project Setup"
+  short_description: "House conventions for setting up projects per stack"
