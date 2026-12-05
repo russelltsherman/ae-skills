@@ -191,7 +191,7 @@ Each is a rule for installing the latest releases of this stack. Re-check them a
 
 ## Sources
 
-- Approved decisions: the repo's `INTENT.md` ("Python stack (approved)", "Local dev and test database (Python)"). Baseline: the project-setup gist `PROJECT.md` (Backend Conventions, Database & Migrations, Testing, Linting). Research notes: `.devloop/research/gist-stacks-upstream-gaps.md` (P1 to P13, D1, D2).
+- Baseline: the project-setup gist `PROJECT.md` (Backend Conventions, Database & Migrations, Testing, Linting). Research notes: `.devloop/research/gist-stacks-upstream-gaps.md` (P1 to P13, D1, D2).
 - uv: [projects init](https://docs.astral.sh/uv/concepts/projects/init/), [dependency groups](https://docs.astral.sh/uv/concepts/projects/dependencies/#dependency-groups), [FastAPI guide](https://docs.astral.sh/uv/guides/integration/fastapi/), [Docker guide](https://docs.astral.sh/uv/guides/integration/docker/), [GitHub Actions guide](https://docs.astral.sh/uv/guides/integration/github/)
 - FastAPI: [installation](https://fastapi.tiangolo.com/#installation), [CLI](https://fastapi.tiangolo.com/fastapi-cli/), [bigger applications](https://fastapi.tiangolo.com/tutorial/bigger-applications/), [lifespan](https://fastapi.tiangolo.com/advanced/events/), [settings](https://fastapi.tiangolo.com/advanced/settings/), [Docker](https://fastapi.tiangolo.com/deployment/docker/)
 - SQLAlchemy: [asyncio](https://docs.sqlalchemy.org/en/21/orm/extensions/asyncio.html), [what's new (migration notes)](https://docs.sqlalchemy.org/en/21/changelog/migration_21.html), [constraint naming](https://docs.sqlalchemy.org/en/21/core/constraints.html#constraint-naming-conventions), [PostgreSQL dialect](https://docs.sqlalchemy.org/en/21/dialects/postgresql.html)

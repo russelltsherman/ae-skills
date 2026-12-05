@@ -6,7 +6,7 @@
 
 Unreviewed notes from the project-setup gist (`PROJECT.md`, sections "Agent Workflow (Agentic Development)", "CLAUDE.md Template", "Setup Checklist: Agent & Claude Code Setup"):
 
-- **Launch pattern:** one isolated worktree per issue (`git worktree add /tmp/project-{N} -b feat/issue-{N}-{slug}`), then start the agent inside it with the task description. Agents run with the permission settings the project grants; the gist's permission-bypass launch flag is excluded by decision (`INTENT.md`, Constraints) and must not be carried into this module.
+- **Launch pattern:** one isolated worktree per issue (`git worktree add /tmp/project-{N} -b feat/issue-{N}-{slug}`), then start the agent inside it with the task description. Agents run with the permission settings the project grants; the gist's permission-bypass launch flag is excluded by decision and must not be carried into this module.
 - **Rules for Agents** (gist list):
   1. All tests must pass before committing: run `make test`.
   2. Never manually import routers in `main.py`; auto-discovery handles it. (Python-specific: belongs in `python-api`.)

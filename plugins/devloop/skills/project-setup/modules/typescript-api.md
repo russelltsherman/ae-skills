@@ -105,7 +105,6 @@ Rules for the versions rule's exception in SHARED-RULES.md. Re-check each agains
 
 ## Sources
 
-- Approved decisions: the repo's `INTENT.md` ("TypeScript API stack (approved)").
 - Research notes with full citations: `.devloop/research/typescript-api-project-baseline.md`.
 - Node: [TypeScript](https://nodejs.org/api/typescript.html) · [CLI](https://nodejs.org/api/cli.html) · [Releases](https://nodejs.org/en/about/previous-releases)
 - Fastify: [Type Providers](https://fastify.dev/docs/latest/Reference/Type-Providers/) · [Logging](https://fastify.dev/docs/latest/Reference/Logging/) · [Server](https://fastify.dev/docs/latest/Reference/Server/) · [Testing](https://fastify.dev/docs/latest/Guides/Testing/)

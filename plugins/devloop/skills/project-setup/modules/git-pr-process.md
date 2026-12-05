@@ -15,5 +15,5 @@ Unreviewed notes from the project-setup gist (`PROJECT.md`, sections "Git Workfl
 - **Git hooks:** `make hooks` sets `core.hooksPath` to `.githooks/`.
   - `pre-commit` runs the stack's auto-fixing linters and formatters on staged files and re-stages them.
   - `pre-push` runs the full test suites and blocks the push on failure.
-  - Hooks always run. The gist's hook-bypass advice is excluded by decision (`INTENT.md`, Constraints) and must not be carried into this module.
+  - Hooks always run. The gist's hook-bypass advice is excluded by decision and must not be carried into this module.
 - **Worktrees** for parallel work: `git worktree add /tmp/project-{N} -b feat/issue-{N}-{slug}`, removed after merge. Overlaps with `agent-orchestration`.

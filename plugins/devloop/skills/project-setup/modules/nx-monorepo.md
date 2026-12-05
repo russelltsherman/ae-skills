@@ -142,7 +142,7 @@ Each deployable's image comes from its stack module; frontends are bundled into 
 
 ## Sources
 
-- Approved decisions: the repo's `INTENT.md` ("Nx monorepo stack (approved)", "Nx community plugins"). Research notes: `.devloop/research/nx-monorepo-baseline.md`.
+- Research notes: `.devloop/research/nx-monorepo-baseline.md`.
 - Create command, agent behaviour, `--preset=empty`: [create-nx-workspace source](https://github.com/nrwl/nx/blob/master/packages/create-nx-workspace/bin/create-nx-workspace.ts), [Start a new project](https://nx.dev/docs/getting-started/start-new-project)
 - Workspaces, layout, project references: [Crafting your workspace](https://nx.dev/docs/getting-started/tutorials/crafting-your-workspace), [TypeScript introduction](https://nx.dev/docs/technologies/typescript/introduction), [Sync generators](https://nx.dev/docs/concepts/sync-generators), [pnpm workspaces](https://pnpm.io/workspaces), [pnpm catalogs](https://pnpm.io/catalogs)
 - Internal dependencies, non-buildable libraries: [Managing dependencies](https://nx.dev/docs/getting-started/tutorials/managing-dependencies)

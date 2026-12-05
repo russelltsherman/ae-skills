@@ -12,7 +12,7 @@ Promoting an `out-of-scope` stub works the same way: rewrite its file in this fo
 
 ## Content rules
 
-- **Approved only.** Every convention is one the operator approved (see the repo's `INTENT.md`). A research finding not yet approved stays out.
+- **Approved only.** Every convention is one the operator approved. A research finding not yet approved stays out.
 - **Prescribe, don't survey.** State the choice and, in a clause, why. Alternatives stay in the research notes.
 - **No versions.** Follow the versions rule in [SHARED-RULES.md](SHARED-RULES.md). A minimum version appears only as the fact of when a feature arrived ("Go 1.22+ routing patterns"). Write each trap as a rule ("the newest release the linter accepts"), not a number.
 - **Reference shared rules; don't restate them.** Health endpoints, coverage, frontend packaging and linting live in SHARED-RULES.md. A module says only how its stack meets them.

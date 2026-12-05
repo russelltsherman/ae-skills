@@ -35,6 +35,5 @@ Container probes and Compose healthchecks use these two paths, whatever the lang
 
 ## Sources
 
-- Approved decisions: the repo's `INTENT.md` ("Decisions already made").
 - Coverage baseline: the project-setup gist, `PROJECT.md` ("target ≥85% coverage").
 - Frontend packaging precedent: FastAPI full-stack template, [backend/Dockerfile](https://github.com/fastapi/full-stack-fastapi-template/blob/master/backend/Dockerfile) and [compose.override.yml](https://github.com/fastapi/full-stack-fastapi-template/blob/master/compose.override.yml).
