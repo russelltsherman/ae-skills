@@ -1,6 +1,6 @@
 ---
 name: design-architecture
-description: Interview the user to discover the requirements, quality goals, constraints and boundaries of a system design, help them choose elements and patterns from the library, and record the result as arc42 docs in docs/architecture/. Hands off to the wayfinder skill when the design is too big for one session.
+description: Interview the user to discover the requirements, quality goals, constraints and boundaries of a system design, help them choose elements and patterns from the library, and record the result as arc42 docs in docs/architecture/.
 argument-hint: "[what you want to design, or a wayfinder ticket number]"
 ---
 
@@ -29,7 +29,7 @@ The design is **system design**: deployable parts, their boundaries, the contrac
 
 Call the Skill tool for `grilling` and `domain-modeling`. grilling owns the round format; follow it as written there. domain-modeling keeps terms sharp and `GLOSSARY.md` current. Run them over the design tree above, with these additions specific to system design:
 
-- **Make quality goals concrete.** "Fast" is not a goal; "p95 under 300 ms for search" is. Name each with a term from the quality vocabulary in the `arc42-documentation-template` skill, so it can be matched against the library's `quality-attributes`, and push for a ranked top 3–5, because every later choice is a trade among them.
+- **Make quality goals concrete.** "Fast" is not a goal; "p95 under 300 ms for search" is. Name each with a term from the quality vocabulary in the `/devloop:arc42-documentation-template` skill, so it can be matched against the library's `quality-attributes`, and push for a ranked top 3–5, because every later choice is a trade among them.
 - **Use scenarios to sharpen.** When an answer is vague, propose a concrete scenario and ask what should happen. For example: "a payment succeeds but the confirmation email service is down".
 - **Challenge contradictions.** If a new answer conflicts with something already settled, say so and ask which one wins. Don't silently reconcile them.
 
@@ -60,7 +60,7 @@ Write to `docs/architecture/` **in the same turn** the information appears:
 
 Each file says what is true about the design now: replace a superseded answer rather than crossing it out, since its history lives in the ADRs. Never write down your own recommendations or assumptions as if they were settled. They stay in the question round until the user accepts them. Writing immediately means a crashed or compacted session loses nothing, and the user sees the design take shape.
 
-Offer an ADR only when a decision passes domain-modeling's three-part bar: hard to reverse, surprising without context, and a real trade-off. Ask before writing one. Write it in `docs/adr/` with the `architecture-decision-records` skill, and add its line to `09-architecture-decisions.md`.
+Offer an ADR only when a decision passes domain-modeling's three-part bar: hard to reverse, surprising without context, and a real trade-off. Ask before writing one. Write it in `docs/adr/` with the `/devloop:architecture-decision-records` skill, and add its line to `09-architecture-decisions.md`.
 
 ## Too big for one session?
 

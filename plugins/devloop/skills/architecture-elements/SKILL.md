@@ -1,6 +1,6 @@
 ---
 name: architecture-elements
-description: Library of system design building blocks (load balancers, API gateways, CDNs, message queues, event logs, caches, relational / key-value / document / search / vector databases, object storage, data warehouses, workflow engines, identity providers, observability stacks, service workers, model serving and more), each with when to use it, when not to, trade-offs and failure modes. Use this whenever someone is choosing, comparing or questioning a component to put in an architecture ("do we need a queue here?", "Postgres or DynamoDB?", "should we add Redis?", "CDN or not?", "Kafka vs RabbitMQ"), even if they never say "system design". For questions about how components interact (saga, CQRS, circuit breaker, outbox, microservices vs monolith), use the architecture-patterns skill instead.
+description: Library of system design building blocks (load balancers, API gateways, CDNs, message queues, event logs, caches, relational / key-value / document / search / vector databases, object storage, data warehouses, workflow engines, identity providers, observability stacks, service workers, model serving and more), each with when to use it, when not to, trade-offs and failure modes. Use this whenever someone is choosing, comparing or questioning a component to put in an architecture ("do we need a queue here?", "Postgres or DynamoDB?", "should we add Redis?", "CDN or not?", "Kafka vs RabbitMQ"), even if they never say "system design".
 ---
 
 # Elements: system design building blocks
