@@ -26,7 +26,7 @@ Look at the current repo to understand its starting state. Read whatever exists;
 - `docs/adr/` at the root and any other `docs/adr/` directories in the repo (their parent directories hint at where contexts live)
 - `docs/agents/`: does this skill's prior output already exist?
 - `.devloop/`: feature directories in it (`.devloop/tracker/<feature>/spec.md` or `.devloop/tracker/<feature>/tasks/`) are a sign that a local-markdown issue tracker convention is already in use. The directory alone is not: this skill creates it in every repo, and `.devloop/research/` belongs to the `devloop:research` skill.
-- Monorepo signals: a `pnpm-workspace.yaml`, a `workspaces` field in `package.json`, or a populated `packages/*` with its own `src/`. These are present only in a genuinely large multi-package repo; their absence means single-context, which is almost every repo.
+- Monorepo signals: an `nx.json`, a `pnpm-workspace.yaml`, a `workspaces` field in `package.json`, or a populated `packages/*` with its own `src/`. These are present only in a genuinely large multi-package repo; their absence means single-context, which is almost every repo.
 
 ### 2. Present findings and ask
 
